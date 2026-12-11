@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1115" />
+  <meta name="description" content="젬마짐 24시 헬스장 | 1:1 프리미엄 PT와 24시간 운동 공간. 무료 체험 및 상담 예약." />
+  <title>젬마짐 | 24시 프리미엄 PT & 헬스</title>
+
+  <!-- Tailwind CSS CDN: 빌드 과정 없이 사용 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Korean webfont -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0F1115',
+            panel: '#171B22',
+            panel2: '#1D232C',
+            lime: '#C6FF00',
+            muted: '#A5ADB8'
+          },
+          fontFamily: { sans: ['Pretendard', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; --bg:#0F1115; --panel:#171B22; --line:rgba(255,255,255,.09); --lime:#C6FF00; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:22px; background:var(--bg); }
+    body { margin:0; background:var(--bg); color:#F5F7FA; font-family:'Pretendard',sans-serif; -webkit-font-smoothing:antialiased; }
+    button, input { font:inherit; }
+    .site-shell { width:100%; max-width:480px; min-height:100vh; margin:0 auto; overflow:hidden; background:var(--bg); position:relative; border-left:1px solid rgba(255,255,255,.035); border-right:1px solid rgba(255,255,255,.035); }
+    .section-pad { padding-left:22px; padding-right:22px; }
+    .eyebrow { color:var(--lime); font-size:11px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    .section-title { font-size:28px; line-height:1.18; font-weight:900; letter-spacing:-.055em; }
+    .lime-text { color:var(--lime); }
+    .soft-grid { background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:28px 28px; }
+    .hero-bg { background:radial-gradient(ellipse at 82% 18%,rgba(198,255,0,.16),transparent 34%),radial-gradient(ellipse at 8% 65%,rgba(90,110,130,.16),transparent 40%),linear-gradient(150deg,#151A21 0%,#0F1115 64%); }
+    .hero-mark { width:190px;height:190px;border:1px solid rgba(198,255,0,.27);border-radius:50%;position:absolute;right:-56px;top:158px;box-shadow:0 0 0 18px rgba(198,255,0,.025),0 0 0 38px rgba(198,255,0,.02); }
+    .hero-mark:before,.hero-mark:after { content:'';position:absolute;inset:22px;border:1px dashed rgba(198,255,0,.24);border-radius:50%; }
+    .hero-mark:after { inset:52px;border-style:solid; }
+    .btn-primary { display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;padding:15px 18px;border-radius:14px;background:var(--lime);color:#11150A;font-weight:900;font-size:16px;letter-spacing:-.025em;box-shadow:0 8px 28px rgba(198,255,0,.16);transition:transform .18s ease,filter .18s ease; }
+    .btn-primary:active { transform:scale(.985);filter:brightness(.95); }
+    .btn-secondary { display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#F5F7FA;font-weight:750;font-size:14px; }
+    .card { border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:18px; }
+    .icon-tile { width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(198,255,0,.11);color:var(--lime);font-size:21px;flex:0 0 auto; }
+    .offer-card { border:1px solid rgba(198,255,0,.24);background:linear-gradient(145deg,rgba(198,255,0,.09),rgba(255,255,255,.025));border-radius:18px; }
+    .offer-label { display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(198,255,0,.32);background:rgba(198,255,0,.09);color:var(--lime);padding:6px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.04em; }
+    .price { font-size:29px;font-weight:950;letter-spacing:-.06em; }
+    .muted { color:#A5ADB8; }
+    .review-stars { color:var(--lime);letter-spacing:2px;font-size:13px; }
+    .review-placeholder { height:118px;border-radius:13px;background:linear-gradient(135deg,#29323B,#171B22);display:grid;place-items:center;border:1px dashed rgba(255,255,255,.18);color:#96A0AC;text-align:center;font-size:11px; }
+    .compare-box { min-height:110px;border:1px dashed rgba(255,255,255,.18);border-radius:13px;background:linear-gradient(145deg,#232B34,#171B22);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:#A5ADB8;font-size:11px; }
+    .compare-box strong { font-size:12px;color:#F3F5F7; }
+    .field-label { display:block;margin-bottom:9px;font-size:13px;font-weight:800;color:#E9EDF2; }
+    .field-input { width:100%;height:52px;border-radius:12px;padding:0 14px;border:1px solid rgba(255,255,255,.12);background:#10141A;color:#F5F7FA;outline:none;transition:border .15s,box-shadow .15s; }
+    .field-input:focus { border-color:var(--lime);box-shadow:0 0 0 3px rgba(198,255,0,.1); }
+    .choice { position:relative; }
+    .choice input { position:absolute;opacity:0;pointer-events:none; }
+    .choice span { min-height:45px;display:flex;align-items:center;justify-content:center;padding:10px 8px;border:1px solid rgba(255,255,255,.13);border-radius:11px;background:#11161C;color:#CBD1D8;font-size:13px;font-weight:750;cursor:pointer;transition:.15s; }
+    .choice input:checked + span { background:rgba(198,255,0,.12);border-color:var(--lime);color:var(--lime);box-shadow:inset 0 0 0 1px rgba(198,255,0,.12); }
+    .choice input:focus-visible + span { outline:2px solid var(--lime);outline-offset:2px; }
+    .bottom-cta { position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:rgba(15,17,21,.92);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px); }
+    .bottom-cta-inner { display:flex;align-items:center;gap:12px; }
+    .bottom-cta-copy { min-width:0;flex:1; }
+    .bottom-cta-copy strong { display:block;font-size:12px; }
+    .bottom-cta-copy small { display:block;font-size:10px;color:#A5ADB8;margin-top:2px; }
+    .bottom-cta .btn-primary { width:auto;min-height:46px;padding:11px 16px;font-size:13px;border-radius:12px;white-space:nowrap; }
+    .modal-backdrop { position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:24px; }
+    .modal-backdrop.show { display:flex; }
+    .modal-card { width:100%;max-width:390px;padding:26px 22px 20px;border-radius:22px;border:1px solid rgba(198,255,0,.25);background:#181E26;box-shadow:0 24px 80px rgba(0,0,0,.45);text-align:center;animation:pop .2s ease-out; }
+    @keyframes pop { from { opacity:0;transform:translateY(10px) scale(.98); } to { opacity:1;transform:translateY(0) scale(1); } }
+    .success-icon { width:58px;height:58px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;background:rgba(198,255,0,.12);color:var(--lime);font-size:28px; }
+    .footer-link { color:#D8DDE3;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px; }
+    @media (min-width:700px) { body { background:#090B0E; } .site-shell { box-shadow:0 0 80px rgba(0,0,0,.55); } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main class="site-shell pb-28">
+    <!-- 1. HERO -->
+    <section class="hero-bg soft-grid relative overflow-hidden px-[22px] pt-7 pb-10">
+      <div class="hero-mark" aria-hidden="true"></div>
+      <header class="relative z-10 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2" aria-label="젬마짐 홈">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-lime text-[19px] font-black text-ink">G</span>
+          <span class="text-[15px] font-black tracking-[-.04em]">GEMMA<span class="lime-text">GYM</span></span>
+        </a>
+        <span class="rounded-full border border-white/15 bg-black/20 px-3 py-2 text-[10px] font-extrabold tracking-[.12em] text-white/80">24H · 365 DAYS</span>
+      </header>
+
+      <div id="top" class="relative z-10 mt-14 max-w-[340px]">
+        <div class="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-2 text-[11px] font-extrabold text-lime">
+          <span class="h-1.5 w-1.5 rounded-full bg-lime shadow-[0_0_10px_#C6FF00]"></span>
+          INSTAGRAM 방문 고객 · 12월 추가 혜택
+        </div>
+        <h1 class="mt-5 text-[39px] font-black leading-[1.08] tracking-[-.075em]">
+          운동은 더 쉽게,<br />변화는 <span class="lime-text">더 확실하게.</span>
+        </h1>
+        <p class="mt-4 max-w-[290px] text-[14px] leading-[1.65] text-[#C0C7D0]">
+          나에게 맞는 1:1 프리미엄 PT부터<br />내 일정에 맞춘 24시간 운동까지.<br />젬마짐에서 시작해 보세요.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <div class="h-10 w-10 rounded-full border border-lime/25 bg-lime/10 grid place-items-center text-lime text-lg">✦</div>
+          <div>
+            <p class="text-[12px] font-extrabold">12월 등록 혜택 진행 중</p>
+            <p class="mt-0.5 text-[10px] text-[#A5ADB8]">상담 후 내 목표와 일정에 맞는 프로그램 안내</p>
+          </div>
+        </div>
+        <a href="#booking" class="btn-primary mt-8">무료 체험 예약하기 <span aria-hidden="true">↗</span></a>
+        <p class="mt-3 text-center text-[10px] text-[#8E98A4]">상담만 신청해도 괜찮아요. 부담 없이 문의하세요.</p>
+      </div>
+
+      <div class="relative z-10 mt-10 grid grid-cols-3 gap-2">
+        <div class="rounded-xl border border-white/10 bg-black/25 p-3 text-center backdrop-blur-sm"><strong class="block text-[19px] font-black lime-text">24H</strong><span class="mt-1 block text-[10px] text-[#A5ADB8]">연중무휴 운영</span></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-3 text-center backdrop-blur-sm"><strong class="block text-[19px] font-black">1:1</strong><span class="mt-1 block text-[10px] text-[#A5ADB8]">프리미엄 PT</span></div>
+        <div class="rounded-xl border border-white/10 bg-black/25 p-3 text-center backdrop-blur-sm"><strong class="block text-[19px] font-black">4H</strong><span class="mt-1 block text-[10px] text-[#A5ADB8]">무료 주차</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 공감 & 해결책 -->
+    <section class="section-pad py-14">
+      <p class="eyebrow">START WITH GEMMA</p>
+      <h2 class="section-title mt-3">운동 시작이<br />막막하셨나요?</h2>
+      <p class="mt-3 text-[13px] leading-6 text-[#A5ADB8]">처음이라 낯설고, 혼자 하려니 막막한 마음까지 젬마짐이 함께하겠습니다.</p>
+      <div class="mt-6 space-y-3">
+        <article class="card flex gap-4 p-4">
+          <div class="icon-tile">⌁</div>
+          <div><h3 class="text-[14px] font-extrabold">무슨 운동부터 해야 할지 모르겠어요</h3><p class="mt-1 text-[12px] leading-5 text-[#A5ADB8]">상담을 통해 운동 목표와 경험을 확인하고, 시작 단계에 맞는 방향을 안내합니다.</p></div>
+        </article>
+        <article class="card flex gap-4 p-4">
+          <div class="icon-tile">◷</div>
+          <div><h3 class="text-[14px] font-extrabold">정해진 시간에 운동하기 어려워요</h3><p class="mt-1 text-[12px] leading-5 text-[#A5ADB8]">24시간 365일 운영으로 바쁜 일상 속에서도 원하는 시간에 운동할 수 있습니다.</p></div>
+        </article>
+        <article class="card flex gap-4 p-4">
+          <div class="icon-tile">◎</div>
+          <div><h3 class="text-[14px] font-extrabold">시설과 샤워 환경도 중요해요</h3><p class="mt-1 text-[12px] leading-5 text-[#A5ADB8]">프리미엄 머신과 프라이빗 샤워실, 운동복·수건 무료 제공으로 편하게 이용하세요.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 프로그램 & 강점 -->
+    <section class="section-pad border-y border-white/[.06] bg-[#12161C] py-14">
+      <p class="eyebrow">WHY GEMMA GYM</p>
+      <h2 class="section-title mt-3">운동에만 집중할 수 있는<br /><span class="lime-text">프리미엄 환경</span></h2>
+      <div class="mt-7 grid grid-cols-1 gap-3">
+        <article class="card flex items-center gap-4 p-4">
+          <div class="icon-tile text-[20px]">◴</div>
+          <div class="flex-1"><h3 class="text-[15px] font-extrabold">24시간 365일 연중무휴</h3><p class="mt-1 text-[12px] text-[#A5ADB8]">새벽에도, 늦은 저녁에도 내 생활 패턴에 맞춰 운동</p></div><span class="text-lime text-xl">↗</span>
+        </article>
+        <article class="card flex items-center gap-4 p-4">
+          <div class="icon-tile text-[20px]">▦</div>
+          <div class="flex-1"><h3 class="text-[15px] font-extrabold">프리미엄 머신 & 프라이빗 샤워실</h3><p class="mt-1 text-[12px] text-[#A5ADB8]">쾌적한 최신 운동 기구와 편안한 개인 샤워 공간</p></div><span class="text-lime text-xl">↗</span>
+        </article>
+        <article class="card flex items-center gap-4 p-4">
+          <div class="icon-tile text-[20px]">＋</div>
+          <div class="flex-1"><h3 class="text-[15px] font-extrabold">운동복 & 수건 무료 제공</h3><p class="mt-1 text-[12px] text-[#A5ADB8]">운동 준비는 가볍게, 운동 루틴은 꾸준하게</p></div><span class="text-lime text-xl">↗</span>
+        </article>
+      </div>
+      <div class="mt-4 rounded-xl border border-white/10 bg-white/[.03] p-4">
+        <p class="text-[12px] font-extrabold">함께 제공되는 이용 편의</p>
+        <div class="mt-3 flex flex-wrap gap-2"><span class="rounded-full bg-white/[.07] px-3 py-2 text-[11px] text-[#D6DCE3]">🚗 주차 4시간 무료</span><span class="rounded-full bg-white/[.07] px-3 py-2 text-[11px] text-[#D6DCE3]">👕 운동복 무료</span><span class="rounded-full bg-white/[.07] px-3 py-2 text-[11px] text-[#D6DCE3]">🧺 수건 무료</span></div>
+      </div>
+    </section>
+
+    <!-- 4. 오퍼 / 가격 -->
+    <section class="section-pad py-14">
+      <p class="eyebrow">DECEMBER SPECIAL</p>
+      <h2 class="section-title mt-3">젬마짐 <span class="lime-text">12월 혜택</span></h2>
+      <p class="mt-3 text-[13px] leading-6 text-[#A5ADB8]">나에게 맞는 이용권을 확인하고, 자세한 조건은 상담으로 안내받으세요.</p>
+
+      <article class="offer-card mt-6 p-5">
+        <div class="flex items-center justify-between gap-2"><span class="offer-label">12월 추가 등록 혜택</span><span class="text-[10px] font-bold text-[#A5ADB8]">BEST OFFER</span></div>
+        <p class="mt-4 text-[15px] font-extrabold">개인 PT 20회 + 추가 4회 + 헬스 3개월</p>
+        <div class="mt-2 flex items-end gap-2"><strong class="price lime-text">109만원</strong><span class="mb-1 text-[11px] text-[#A5ADB8]">패키지</span></div>
+        <p class="mt-3 text-[11px] leading-5 text-[#A5ADB8]">※ 적용 기간 및 등록 조건은 상담 시 확인해 주세요.</p>
+        <a href="#booking" class="mt-4 inline-flex items-center gap-2 text-[12px] font-extrabold text-lime">이 혜택 상담받기 <span>→</span></a>
+      </article>
+
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <article class="card p-4"><span class="text-[10px] font-bold text-lime">수험생 혜택</span><h3 class="mt-2 text-[13px] font-extrabold">헬스 3개월</h3><p class="mt-2 text-[22px] font-black tracking-[-.05em]">15만원</p></article>
+        <article class="card p-4"><span class="text-[10px] font-bold text-lime">동반 등록</span><h3 class="mt-2 text-[13px] font-extrabold">헬스 3개월 / 1인</h3><p class="mt-2 text-[22px] font-black tracking-[-.05em]">13.9만원</p></article>
+        <article class="card p-4"><span class="text-[10px] font-bold text-lime">PT 패키지</span><h3 class="mt-2 text-[13px] font-extrabold">PT 8회 + 헬스 1개월</h3><p class="mt-2 text-[22px] font-black tracking-[-.05em]">39만원</p></article>
+        <article class="card p-4"><span class="text-[10px] font-bold text-lime">지인 소개 혜택</span><h3 class="mt-2 text-[13px] font-extrabold">소개 등록 시</h3><p class="mt-2 text-[18px] font-black tracking-[-.04em]">헬스권 2주 연장</p></article>
+      </div>
+      <div class="mt-3 rounded-xl border border-white/10 bg-white/[.03] p-4">
+        <div class="flex items-center gap-3"><span class="text-xl">🎁</span><div><p class="text-[13px] font-extrabold">동반 등록 추가 혜택</p><p class="mt-1 text-[11px] text-[#A5ADB8]">동반 등록 시 1인 락커 무료 제공</p></div></div>
+      </div>
+    </section>
+
+    <!-- 5. BEFORE & AFTER / REVIEWS - replace with verified member materials before publishing -->
+    <section class="section-pad border-y border-white/[.06] bg-[#12161C] py-14">
+      <p class="eyebrow">REAL MEMBER STORY</p>
+      <h2 class="section-title mt-3">변화의 시작은<br /><span class="lime-text">꾸준한 한 걸음</span>부터</h2>
+      <p class="mt-3 text-[12px] leading-5 text-[#A5ADB8]">아래 영역은 실제 회원 사진과 동의받은 후기 콘텐츠로 교체해 주세요.</p>
+      <div class="mt-6 grid grid-cols-2 gap-3">
+        <div class="compare-box"><strong>BEFORE</strong><span>회원 변화 사진 삽입 영역</span></div>
+        <div class="compare-box"><strong class="lime-text">AFTER</strong><span>회원 변화 사진 삽입 영역</span></div>
+      </div>
+      <p class="mt-2 text-[10px] text-[#7F8995]">※ 실제 사례를 사용할 경우 회원 동의 및 촬영 시점·조건을 함께 표기하세요.</p>
+
+      <div class="mt-8 flex items-end justify-between"><h3 class="text-[18px] font-black tracking-[-.04em]">회원 후기</h3><span class="text-[10px] text-[#89939F]">실제 후기 등록용 예시 카드</span></div>
+      <div class="mt-4 space-y-3">
+        <article class="card p-4">
+          <div class="review-placeholder"><span>실제 회원 시설 이용 사진<br />또는 후기 이미지 삽입</span></div>
+          <div class="mt-3 flex items-center justify-between"><span class="review-stars" aria-label="별점 예시">★★★★★</span><span class="text-[10px] text-[#88929E]">후기 예시 · 교체 필요</span></div>
+          <p class="mt-2 text-[13px] font-bold">“운동 시간 선택이 자유로워서 좋아요.”</p><p class="mt-1 text-[11px] leading-5 text-[#A5ADB8]">실제 회원이 작성한 리뷰로 교체해 주세요.</p>
+        </article>
+        <article class="card p-4">
+          <div class="review-placeholder"><span>실제 회원 시설 이용 사진<br />또는 후기 이미지 삽입</span></div>
+          <div class="mt-3 flex items-center justify-between"><span class="review-stars" aria-label="별점 예시">★★★★★</span><span class="text-[10px] text-[#88929E]">후기 예시 · 교체 필요</span></div>
+          <p class="mt-2 text-[13px] font-bold">“기구가 다양하고 운동 공간이 쾌적해요.”</p><p class="mt-1 text-[11px] leading-5 text-[#A5ADB8]">실제 회원이 작성한 리뷰로 교체해 주세요.</p>
+        </article>
+        <article class="card p-4">
+          <div class="review-placeholder"><span>실제 회원 시설 이용 사진<br />또는 후기 이미지 삽입</span></div>
+          <div class="mt-3 flex items-center justify-between"><span class="review-stars" aria-label="별점 예시">★★★★★</span><span class="text-[10px] text-[#88929E]">후기 예시 · 교체 필요</span></div>
+          <p class="mt-2 text-[13px] font-bold">“PT 상담을 통해 운동 방향을 잡았어요.”</p><p class="mt-1 text-[11px] leading-5 text-[#A5ADB8]">실제 회원이 작성한 리뷰로 교체해 주세요.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. BOOKING FORM -->
+    <section id="booking" class="section-pad py-14">
+      <div class="rounded-2xl border border-lime/25 bg-gradient-to-br from-lime/[.11] to-transparent p-5">
+        <span class="offer-label">FREE TRIAL · 10 SEC</span>
+        <h2 class="mt-4 text-[29px] font-black leading-[1.15] tracking-[-.06em]">내 운동 시작,<br /><span class="lime-text">가볍게 예약하기</span></h2>
+        <p class="mt-3 text-[12px] leading-5 text-[#B3BDC7]">이름과 연락처, 희망 시간만 남겨주세요.<br />상담을 통해 자세한 내용을 안내해 드립니다.</p>
+      </div>
+
+      <form id="bookingForm" class="mt-6 space-y-5" novalidate>
+        <div>
+          <label class="field-label" for="customerName">이름 <span class="lime-text">*</span></label>
+          <input class="field-input" id="customerName" name="name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" maxlength="30" required />
+        </div>
+        <div>
+          <label class="field-label" for="customerPhone">연락처 <span class="lime-text">*</span></label>
+          <input class="field-input" id="customerPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required />
+          <p class="mt-2 text-[10px] text-[#89939F]">숫자만 입력해도 자동으로 하이픈이 표시됩니다.</p>
+        </div>
+        <fieldset>
+          <legend class="field-label">희망 상담 / 체험 시간대 <span class="lime-text">*</span></legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="choice"><input type="radio" name="time" value="오전" required /><span>☀ 오전</span></label>
+            <label class="choice"><input type="radio" name="time" value="오후" /><span>◐ 오후</span></label>
+            <label class="choice"><input type="radio" name="time" value="저녁" /><span>☾ 저녁</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="field-label">간단한 운동 목표 <span class="lime-text">*</span></legend>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="choice"><input type="radio" name="goal" value="체중감량" required /><span>체중 감량</span></label>
+            <label class="choice"><input type="radio" name="goal" value="근력증가" /><span>근력 증가</span></label>
+            <label class="choice"><input type="radio" name="goal" value="체형교정" /><span>체형 교정</span></label>
+          </div>
+        </fieldset>
+        <div class="rounded-xl border border-white/10 bg-white/[.03] p-3">
+          <label class="flex items-start gap-2.5 text-[11px] leading-5 text-[#B9C1CA]">
+            <input id="privacyAgree" type="checkbox" class="mt-1 accent-lime" required />
+            <span><strong class="text-white">개인정보 수집 및 이용에 동의합니다.</strong><br />상담 예약 및 연락을 위한 이름·연락처·선택 정보를 수집합니다. 실제 운영 시 보유 기간과 개인정보처리방침을 매장 정책에 맞게 기재해 주세요.</span>
+          </label>
+        </div>
+        <button id="submitBtn" class="btn-primary" type="submit">무료 체험 예약 신청하기 <span aria-hidden="true">→</span></button>
+        <p class="text-center text-[10px] leading-5 text-[#7F8995]">예약 신청은 상담을 위한 연락 요청입니다. 이용권 구매 의무는 없습니다.</p>
+        <p id="formError" class="hidden rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-[12px] text-red-200" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- 7. LOCATION & FOOTER -->
+    <section class="section-pad border-t border-white/[.07] bg-[#12161C] py-12">
+      <p class="eyebrow">VISIT GEMMA GYM</p>
+      <h2 class="section-title mt-3">젬마짐으로<br />오시는 길</h2>
+      <div class="card mt-6 p-4">
+        <div class="flex gap-3"><div class="icon-tile">⌖</div><div class="min-w-0"><p class="text-[13px] font-extrabold">매장 주소</p><p class="mt-1 text-[12px] leading-5 text-[#A5ADB8]">부산광역시 기장군 일광면 삼성리 808-6</p></div></div>
+        <div class="my-4 border-t border-white/10"></div>
+        <div class="flex gap-3"><div class="icon-tile">◷</div><div><p class="text-[13px] font-extrabold">운영 시간</p><p class="mt-1 text-[12px] text-[#A5ADB8]">24시간 · 365일 연중무휴</p></div></div>
+        <div class="my-4 border-t border-white/10"></div>
+        <div class="flex gap-3"><div class="icon-tile">🚗</div><div><p class="text-[13px] font-extrabold">주차 안내</p><p class="mt-1 text-[12px] text-[#A5ADB8]">4시간 무료 주차</p></div></div>
+      </div>
+      <a class="btn-secondary mt-4" href="https://map.naver.com/p/search/부산광역시%20기장군%20일광면%20삼성리%20808-6" target="_blank" rel="noopener noreferrer">네이버 지도로 길 찾기 <span class="text-lime">↗</span></a>
+      <a id="kakaoLink" class="btn-secondary mt-2" href="#" data-placeholder-link>카카오톡으로 문의하기 <span class="text-lime">↗</span></a>
+      <p class="mt-2 text-center text-[10px] text-[#77818D]">카카오톡 채널 링크는 실제 매장 채널 주소로 연결해 주세요.</p>
+
+      <div class="mt-10 border-t border-white/[.07] pt-6">
+        <div class="flex items-center gap-2"><span class="grid h-8 w-8 place-items-center rounded-lg bg-lime text-[16px] font-black text-ink">G</span><strong class="text-[14px] font-black">GEMMA GYM</strong></div>
+        <p class="mt-3 text-[10px] leading-5 text-[#78828E]">젬마짐 24시 헬스장 · 1:1 프리미엄 PT & 24시 헬스장<br />주소: 부산광역시 기장군 일광면 삼성리 808-6</p>
+        <p class="mt-4 text-[9px] text-[#5F6975]">© <span id="year"></span> GEMMA GYM. All rights reserved.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed mobile CTA -->
+  <div class="bottom-cta">
+    <div class="bottom-cta-inner">
+      <div class="bottom-cta-copy"><strong>젬마짐 무료 체험 · 상담</strong><small>12월 등록 혜택 확인하기</small></div>
+      <a class="btn-primary" href="#booking">무료 체험 예약 <span>→</span></a>
+    </div>
+  </div>
+
+  <!-- Completion modal -->
+  <div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+    <div class="modal-card">
+      <div class="success-icon">✓</div>
+      <h2 id="modalTitle" class="text-[20px] font-black tracking-[-.04em]">신청 내용이 확인됐어요!</h2>
+      <p id="modalDescription" class="mt-3 text-[13px] leading-6 text-[#B9C2CC]">입력하신 내용을 확인했습니다.</p>
+      <p id="demoNotice" class="mt-3 hidden rounded-lg bg-white/[.05] p-3 text-left text-[10px] leading-5 text-[#9DA7B3]">현재 데모 모드입니다. 실제 예약 접수를 위해 코드의 FORM_ENDPOINT에 Formspree 또는 웹훅 URL을 연결해 주세요.</p>
+      <button id="closeModal" class="btn-primary mt-6" type="button">확인</button>
+    </div>
+  </div>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────
+    // 예약 연동 설정
+    // 1) Formspree: https://formspree.io/f/여기에폼ID 를 입력하세요.
+    // 2) 자체 웹훅: 서버에서 JSON POST를 받는 HTTPS URL을 입력하세요.
+    // 비워두면 데모 모드로 동작하며, 실제 접수/알림은 전송되지 않습니다.
+    const FORM_ENDPOINT = '';
+    // ─────────────────────────────────────────────────────────────
+
+    const form = document.getElementById('bookingForm');
+    const phoneInput = document.getElementById('customerPhone');
+    const submitBtn = document.getElementById('submitBtn');
+    const formError = document.getElementById('formError');
+    const modal = document.getElementById('successModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const demoNotice = document.getElementById('demoNotice');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 010-0000-0000 형식 자동 입력
+    phoneInput.addEventListener('input', (event) => {
+      const digits = event.target.value.replace(/\D/g, '').slice(0, 11);
+      let formatted = digits;
+      if (digits.length > 7) formatted = `${digits.slice(0,3)}-${digits.slice(3,7)}-${digits.slice(7)}`;
+      else if (digits.length > 3) formatted = `${digits.slice(0,3)}-${digits.slice(3)}`;
+      event.target.value = formatted;
+    });
+
+    function showError(message) {
+      formError.textContent = message;
+      formError.classList.remove('hidden');
+    }
+
+    function openModal({ demo = false } = {}) {
+      if (demo) {
+        modalTitle.textContent = '입력 내용이 정상적으로 확인됐어요!';
+        modalDescription.textContent = '현재는 화면 테스트 상태입니다. 실제 예약 신청은 아직 매장으로 전송되지 않았습니다.';
+        demoNotice.classList.remove('hidden');
+      } else {
+        modalTitle.textContent = '예약 신청이 완료되었습니다!';
+        modalDescription.textContent = '담당 코치가 10분 내로 연락드리겠습니다.';
+        demoNotice.classList.add('hidden');
+      }
+      modal.classList.add('show');
+      document.getElementById('closeModal').focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      formError.classList.add('hidden');
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = phoneInput.value.trim();
+      const time = form.querySelector('input[name="time"]:checked')?.value;
+      const goal = form.querySelector('input[name="goal"]:checked')?.value;
+      const agreed = document.getElementById('privacyAgree').checked;
+      const phoneDigits = phone.replace(/\D/g, '');
+
+      if (!name) return showError('이름을 입력해 주세요.');
+      if (!/^01[016789]\d{7,8}$/.test(phoneDigits)) return showError('휴대폰 번호를 010-0000-0000 형식으로 확인해 주세요.');
+      if (!time) return showError('희망 상담 시간대를 선택해 주세요.');
+      if (!goal) return showError('운동 목표를 선택해 주세요.');
+      if (!agreed) return showError('개인정보 수집 및 이용에 동의해 주세요.');
+
+      const payload = {
+        name,
+        phone,
+        preferred_time: time,
+        exercise_goal: goal,
+        source: 'Instagram profile link',
+        submitted_at: new Date().toISOString()
+      };
+
+      if (!FORM_ENDPOINT) {
+        // 엔드포인트 미설정 시 네트워크 전송 없이 데모 완료창만 표시합니다.
+        openModal({ demo: true });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '신청 내용 전송 중...';
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('전송에 실패했습니다.');
+        form.reset();
+        openModal({ demo: false });
+      } catch (error) {
+        showError('신청 전송 중 문제가 발생했습니다. 잠시 후 다시 시도하거나 카카오톡으로 문의해 주세요.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '무료 체험 예약 신청하기 <span aria-hidden="true">→</span>';
+      }
+    });
+
+    // 카카오톡 채널 URL은 매장 고유 링크를 전달받은 뒤 href에 입력하세요.
+    document.querySelector('[data-placeholder-link]').addEventListener('click', (event) => {
+      event.preventDefault();
+      alert('카카오톡 채널 링크를 실제 매장 주소로 연결해 주세요.');
+    });
+  </script>
+</body>
+</html>
